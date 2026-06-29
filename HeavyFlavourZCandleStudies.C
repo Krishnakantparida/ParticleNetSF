@@ -73,6 +73,7 @@ void makeDataMCFrom2DTemplatesTop(TString path2file, TString nameoutfile, TStrin
   TString dirname1;
   if (path2file.Contains("particlenetmd"))      { dirname1 = "particlenetmd_sf"; }
   else if (path2file.Contains("particlenet"))   { dirname1 = "particlenet_sf";   }
+  else if (path2file.Contains("pnetbaseline"))  { dirname1 = "pnetbaseline_sf"; }
 
   const int dir_err = system("mkdir -p ./"+dirname1);
   if (-1 == dir_err) { printf("Error creating directory!n"); exit(1); }
@@ -113,18 +114,11 @@ void makeDataMCFrom2DTemplatesTop(TString path2file, TString nameoutfile, TStrin
 		  std::cout << processes_in[ip] << " " << ip << "\n";
           
 		  TH1D *h_;
-		  if (ip>8)
+		  if (ip<=9)
 		    {
 		      h_   = h1DHistoFrom2DTemplates(path2file,processes_in[ip]+"_"+syst[is]+catstr_,name,ymin,ymax,1,false);
 		      TH1D *h__  = h1DHistoFrom2DTemplates(path2file,processes_in[ip+1]+"_"+syst[is]+catstr_,name,ymin,ymax,1,false);
 		      h_->Add(h__);
-		    }
-		  else if(ip<=8)
-		    {       
-		      h_   = h1DHistoFrom2DTemplates(path2file,processes_in[ip]+"_"+syst[is]+catstr_,name,ymin,ymax,1,false);
-		      TH1D *h__  = h1DHistoFrom2DTemplates(path2file,processes_in[ip+1]+"_"+syst[is]+catstr_,name,ymin,ymax,1,false);
-		      TH1D *h___ = h1DHistoFrom2DTemplates(path2file,processes_in[ip+2]+"_"+syst[is]+catstr_,name,ymin,ymax,1,false);
-		      h_->Add(h__); h_->Add(h___);
 		    }
           
 		  h_->SetName(processes_out[count]); h_->SetLineColor(colors[count]); h_->SetFillColor(colors[count]);
@@ -139,7 +133,7 @@ void makeDataMCFrom2DTemplatesTop(TString path2file, TString nameoutfile, TStrin
 		    {
 		      nameSyst = processes_out[count]+syst[is];
 		    }
-		  if (ip>8)
+		  if (ip<=9)
 		    {
 		      TH1D *h_up_   = h1DHistoFrom2DTemplates(path2file,processes_in[ip]+"_"+syst[is]+"Up_"+catstr_,name,ymin,ymax,1,false);
 		      TH1D *h_up__  = h1DHistoFrom2DTemplates(path2file,processes_in[ip+1]+"_"+syst[is]+"Up_"+catstr_,name,ymin,ymax,1,false);
@@ -153,26 +147,8 @@ void makeDataMCFrom2DTemplatesTop(TString path2file, TString nameoutfile, TStrin
 		      h_down_->SetName(processes_out[count]+"_"+nameSyst+"Down"); h_down_->SetLineColor(colors[count]); h_down_->SetFillColor(colors[count]);
 		      if (category[ic] == "pass") { hist_out_p.push_back(h_down_); } else { hist_out_f.push_back(h_down_); }
 		    }
-		  else if (ip<=8)
-		    {
-		      TH1D *h_up_   = h1DHistoFrom2DTemplates(path2file,processes_in[ip]+"_"+syst[is]+"Up_"+catstr_,name,ymin,ymax,1,false);
-		      TH1D *h_up__  = h1DHistoFrom2DTemplates(path2file,processes_in[ip+1]+"_"+syst[is]+"Up_"+catstr_,name,ymin,ymax,1,false);
-		      h_up_->Add(h_up__);
-		      TH1D *h_up___ = h1DHistoFrom2DTemplates(path2file,processes_in[ip+2]+"_"+syst[is]+"Up_"+catstr_,name,ymin,ymax,1,false);
-		      h_up_->Add(h_up___); 
-		      h_up_->SetName(processes_out[count]+"_"+nameSyst+"Up"); h_up_->SetLineColor(colors[count]); h_up_->SetFillColor(colors[count]);
-		      if (category[ic] == "pass") { hist_out_p.push_back(h_up_); } else { hist_out_f.push_back(h_up_); }
-	  
-		      TH1D *h_down_   = h1DHistoFrom2DTemplates(path2file,processes_in[ip]+"_"+syst[is]+"Down_"+catstr_,name,ymin,ymax,1,false);
-		      TH1D *h_down__  = h1DHistoFrom2DTemplates(path2file,processes_in[ip+1]+"_"+syst[is]+"Down_"+catstr_,name,ymin,ymax,1,false);
-		      h_down_->Add(h_down__); 
-		      TH1D *h_down___ = h1DHistoFrom2DTemplates(path2file,processes_in[ip+2]+"_"+syst[is]+"Down_"+catstr_,name,ymin,ymax,1,false);
-		      h_down_->Add(h_down___);
-		      h_down_->SetName(processes_out[count]+"_"+nameSyst+"Down"); h_down_->SetLineColor(colors[count]); h_down_->SetFillColor(colors[count]);
-		      if (category[ic] == "pass") { hist_out_p.push_back(h_down_); } else { hist_out_f.push_back(h_down_); }
-		    }
 		}
-	      ip = ip+2;
+	      ip = ip+1;
 	      ++count;
 	    }
 	} // end of looping over the syst 
@@ -430,7 +406,8 @@ void makeDataMCPlotFromCombine(TString path2file, TString era, TString category,
   if (path2file.Contains("2017")) { longstring = "41.53 fb^{-1} (13 TeV)"; }
   if (path2file.Contains("2018")) { longstring = "59.74 fb^{-1} (13 TeV)"; }
   if (path2file.Contains("2022")) { longstring = "7.98  fb^{-1} (13 TeV)"; }
-  
+  if (path2file.Contains("2024")) { longstring = "109.08 fb^{-1} (13.6 TeV)"; }
+
   pt_lumi.SetTextSize(0.07);
   pt_lumi.SetTextFont(42);
   

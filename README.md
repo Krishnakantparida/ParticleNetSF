@@ -2,55 +2,57 @@ Installing Combine (lpc)
 ------------------------
 link: https://cms-analysis.github.io/HiggsAnalysis-CombinedLimit/
 
-voms-proxy-init --voms cms
+`voms-proxy-init --voms cms`
 
-cmssw-el7 (on lxplus)
+`cmssw-el9` (on lxplus)
 
-setenv SCRAM_ARCH slc7_amd64_gcc700 (on lpc)
+`setenv SCRAM_ARCH slc9_amd64_gcc12` (on lpc)
 
-cmsrel CMSSW_10_2_13
+`cmsrel CMSSW_14_1_0_pre4`
 
-cd CMSSW_10_2_13/src
+`cd CMSSW_14_1_0_pre4/src`
 
-cmsenv
+`cmsenv`
 
-git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit
+`git clone https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit.git HiggsAnalysis/CombinedLimit`
 
-cd $CMSSW_BASE/src/HiggsAnalysis/CombinedLimit
+`cd $CMSSW_BASE/src/HiggsAnalysis/CombinedLimit`
 
-git fetch origin
+`git fetch origin`
 
-git checkout v8.2.0
+`git checkout v10.6.0`
 
-scramv1 b clean; scramv1 b 
+`scramv1 b clean; scramv1 b `
 
 Clone specific branch (top/W tagging framework):
 -----------------------------------------------------------
-cd ../../../../
+`cd ../../../../`
 
-git clone -b ParticleNet_TopW_SFs_NanoV9 https://github.com/cms-jet/ParticleNetSF.git
+`git clone -b ParticleNet_TopW_SFs_NanoV9 https://github.com/cms-jet/ParticleNetSF.git`
 
-cd ParticleNetSF/
+`cd ParticleNetSF/`
 
-cp TagAndProbeExtended.py ../CMSSW_10_2_13/src/HiggsAnalysis/CombinedLimit/python
+`cp TagAndProbeExtended.py ../CMSSW_10_2_13/src/HiggsAnalysis/CombinedLimit/python`
 
 
 Installing CombineHarvester (lpc)
 ------------------------
-cd ../CMSSW_10_2_13/src/
+`cd ../CMSSW_14_1_0_pre4/src/`
 
-git clone -b 102x https://github.com/cms-analysis/CombineHarvester.git
+`git clone https://github.com/cms-analysis/CombineHarvester.git`
 
-cd CombineHarvester/
+`cd CombineHarvester/`
 
-scram b -j 8
+`git checkout v3.0.0`
 
-cd ../../../ParticleNetSF/
+`scram b -j 8`
+
+`cd ../../../ParticleNetSF/`
 
 Run the full chain for SF extraction:
 ------------------------------------
 
-./runFullChain.sh  [T|W]  [2016|2017|2018]  ["Nominal"|"MD"]
+`./runFullChain.sh  W  2024 "Baseline"`
 
 N.B.: Small tweaks are needed to be done inside the "configuration.h" and "makeFits.C" according to the object/version selected for the SF extraction.
 

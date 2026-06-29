@@ -11,6 +11,9 @@ declare -A WPs_FullVer_vs_QCD
 declare -A WP_MDVer_vs_QCD
 declare -a mist_rates
 
+declare -A WPs_Baseline_W_vs_QCD
+declare -a WP_Purity
+
 if [ ${object} == "T" ];
 then
     category="top"
@@ -51,7 +54,14 @@ then
     fi
 elif [ ${object} == "W" ];
 then
-    if [ ${year} == 2022 ];
+    if [ ${year} == 2024 ];		# NanoAoDv15 to be applied for run3 2024 data
+    then
+      if [ ${version} == "Baseline" ];	# Baseline tagger applied for 2024 data (single working point)
+      then
+	WP_Purity=("HP0p45")
+	WPs_Baseline_W_vs_QCD=(["HP0p45"]="0.00:0.45")
+      fi
+    elif [ ${year} == 2022 ];
     then
       if [ ${version} == "Nominal" ];
       then
@@ -83,6 +93,10 @@ then
       then
         mist_rates=("2p5" "1p0" "0p5")
         WPs_FullVer_vs_QCD=(["2p5"]="0.579" ["1p0"]="0.810" ["0p5"]="0.891") #0: 2p5, 1: 1p0, 2: 0p5
+      elif [ ${version} == "Baseline" ];	# Baseline tagger only applied for 2017 data
+      then
+	WP_Purity=("HP0p35" "HP0p45" "0p35LP0p75" "0p45LP0p75")
+	WPs_Baseline_W_vs_QCD=(["HP0p35"]="0.00:0.35" ["HP0p45"]="0.00:0.45" ["0p35LP0p75"]="0.35:0.75" ["0p45LP0p75"]="0.45:0.75")
       fi
     elif [ ${year} == 2016 ];
     then
@@ -102,21 +116,46 @@ fi
 
 for era in ${year}
 do
-   for mistRate in "${mist_rates[@]}";
-   do
-      unset wpmin
+   if [ ${version} == "Baseline" ];
+   then
+      for purity in "${WP_Purity[@]}";
+      do
+         unset wpmin
+         unset wpmax
+         unset cut_range
+	
+         cut_range="${WPs_Baseline_W_vs_QCD[${purity}]}"
+         wpmin="${cut_range%%:*}"
+         wpmax="${cut_range##*:}"
+	
+         cmd_templates2d=$(echo 'make2DTemplates.C("tt1l","'${era}'","'${wpmin}'","'${wpmax}'")')
+         cmd_templates1d=$(echo 'HeavyFlavourZCandleStudies.C("'${era}'","tt1l","'${category}'","'${wpmin}'","'${wpmax}'",false,"pass")')
+         cmd_datacards=$(echo 'makeDatacards.C("'${era}'","tt1l","'${category}'","'${wpmin}'","'${wpmax}'")')
+         cmd_makefits=$(echo 'makeFits.C("'${era}'","'${category}'","'${wpmin}'","'${wpmax}'","tt1l")')
+         echo 'Baseline W-tagger version activated...'
 
-      wpmin="${WPs_FullVer_vs_QCD[${mistRate}]}"
+         root -l -q ${cmd_templates2d}
+         root -l -q ${cmd_templates1d}
+         root -l -q ${cmd_datacards}
+         root -l -q ${cmd_makefits} | tee ${object}_${year}_${version}_${wpmin}_${wpmax}.txt 
+      done
+   else
+      for mistRate in "${mist_rates[@]}";
+      do
+         unset wpmin
+
+         wpmin="${WPs_FullVer_vs_QCD[${mistRate}]}"
           
    
-      cmd_templates2d=$(echo 'make2DTemplates.C("tt1l","'${era}'","'${wpmin}'","1.00")')
-      cmd_templates1d=$(echo 'HeavyFlavourZCandleStudies.C("'${era}'","tt1l","'${category}'","'${wpmin}'","1.00",false,"pass")')
-      cmd_datacards=$(echo 'makeDatacards.C("'${era}'","tt1l","'${category}'","'${wpmin}'","1.00")')
-      cmd_makefits=$(echo 'makeFits.C("'${era}'","'${category}'","'${wpmin}'","1.00","tt1l")')
+         cmd_templates2d=$(echo 'make2DTemplates.C("tt1l","'${era}'","'${wpmin}'","1.00")')
+         cmd_templates1d=$(echo 'HeavyFlavourZCandleStudies.C("'${era}'","tt1l","'${category}'","'${wpmin}'","1.00",false,"pass")')
+         cmd_datacards=$(echo 'makeDatacards.C("'${era}'","tt1l","'${category}'","'${wpmin}'","1.00")')
+         cmd_makefits=$(echo 'makeFits.C("'${era}'","'${category}'","'${wpmin}'","1.00","tt1l")')
      
-      root -l -q ${cmd_templates2d}
-      root -l -q ${cmd_templates1d}
-      root -l -q ${cmd_datacards}
-      root -l -q ${cmd_makefits} | tee ${object}_${year}_${version}_${wpmin}.txt
-   done
+         root -l -q ${cmd_templates2d}
+         root -l -q ${cmd_templates1d}
+         root -l -q ${cmd_datacards}
+         root -l -q ${cmd_makefits} | tee ${object}_${year}_${version}_${wpmin}.txt
+      done
+   fi
 done

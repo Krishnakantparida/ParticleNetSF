@@ -15,7 +15,7 @@
 
 TH2D *create2Dhisto(TString sample, TTree *tree,TString intLumi,TString cuts,TString branchX,int binsX,float minX,float maxX,TString branchY,int binsY,float minY,float maxY,bool useLog,TString name,bool data);
 
-void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin, TString wpmax, TString score="fj_1_ParticleNetMD_XbbVsQCD", TString cutmin="0==0", TString cutmax="0==0", TString suffix="none");
+void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin, TString wpmax, TString score="fj_1_tau21", TString cutmin="0==0", TString cutmax="0==0", TString suffix="none");
 
 void makeMCHistosTop(TString name, TString path, std::vector<TString> processes, std::vector<TString> process_names, TString sys, TString sysType, TString wgts, std::vector<TString> cuts, TString brX, int binsX, float minX, float maxX, TString brY, int binsY, float minY, float maxY, TFile *f_);
 
@@ -40,7 +40,7 @@ void make2DTemplates(TString sample, TString era, TString wpmin, TString wpmax)
     }
 }
 
-void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin, TString wpmax, TString score="fj_1_ParticleNetMD_XbbVsQCD", 
+void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin, TString wpmax, TString score="fj_1_tau21", 
 		      TString cutmin="0==0", TString cutmax="0==0", TString suffix="none") {
 
   setTDRStyle();
@@ -62,6 +62,7 @@ void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin
   if (era == "2017") { path = conf::path_2017; intLumi= 41.53; }
   if (era == "2018") { path = conf::path_2018; intLumi= 59.74; }
   if (era == "2022") { path = conf::path_2022; intLumi= 7.98; }
+  if (era == "2024") { path = conf::path_2024; intLumi= 109.08; }
   ostringstream tmpLumi; tmpLumi << intLumi; TString lumi = tmpLumi.str();
 
 
@@ -69,6 +70,7 @@ void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin
   TString dirname1 = "templates2D";
   TString name0;
   if (score.Contains("ParticleNetMD"))      { name0 = "particlenetmd"; }
+  else if (score.Contains("tau21"))	    { name0 = "pnetbaseline"; }
   else if (score.Contains("ParticleNet"))   { name0 = "particlenet"; }
 
   TString nameoutfile = conf::algo+"_tt1l_"+cat+"_"+wpmin+"to"+wpmax+"_"+era+"_"+cutmin+"to"+cutmax+"_templates";
@@ -87,18 +89,18 @@ void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin
   TString c_p3 = "( (fj_1_dr_T_Wq_max<0.8) && (fj_1_dr_T_b<0.8) )";
   TString c_p2 = "((fj_1_T_Wq_max_pdgId==0 && fj_1_dr_W_daus<0.8) || (fj_1_T_Wq_max_pdgId!=0 && fj_1_dr_T_b>=0.8 && fj_1_dr_T_Wq_max<0.8))";     
   TString c_p1 = "(!("+c_p3+" || "+c_p2+"))";
-
   std::vector<TString> cuts; cuts.clear();
   cuts.push_back(c_incl);
   cuts.push_back(c_incl+" && "+c_p3);
   cuts.push_back(c_incl+" && "+c_p2);
   cuts.push_back(c_incl+" && "+c_p1);
 
+  
   // WP selection
   TString wp_val;
-
+  
   TString c_p = "("+score+">"+wpmin+" && "+score+"<="+wpmax+")";
-  TString c_f = "(!"+c_p+")";
+  TString c_f = "("+score+">"+wpmax+" && "+score+"<="+0.75+")";
 
   cuts.push_back(c_p);
   cuts.push_back(c_f);
@@ -220,9 +222,9 @@ TH2D *create2Dhisto(TString sample, TTree *tree,TString intLumi,TString cuts,TSt
   TH1::SetDefaultSumw2(kTRUE);
   
   TString puWgt;
-  if (name.Contains("puUp"))        { puWgt = "puWeightUp"; }
-  else if (name.Contains("puDown")) { puWgt = "puWeightDown"; }
-  else                              { puWgt = "puWeight"; }
+  if (name.Contains("puUp"))        { puWgt = "puweight_up"; }
+  else if (name.Contains("puDown")) { puWgt = "puweight_down"; }
+  else                              { puWgt = "puweight_nom"; }
 
 
   TString genWgt = "xsecWeight*genWeight";

@@ -27,7 +27,8 @@ void makeOneDatacardTop(TString inputname, TString category, TString wpmin, TStr
   TString inputname_ = (TString)inputname;
   if (inputname_.Contains("particlenetmd"))                                                      { label0 = "particlenetmd"; }
   if (inputname_.Contains("particlenet_"))                                                        { label0 = "particlenet"; }
-  
+  if (inputname_.Contains("pnetbaseline"))							 { label0 = "pnetbaseline"; }
+
   std::cout << label0 << "\n";
   
   const int dir_err = system("mkdir -p ./"+inputname_+"/fitdir/");
@@ -96,13 +97,13 @@ void makeOneDatacardTop(TString inputname, TString category, TString wpmin, TStr
   std::cout << "tp1jmr       shapeU    - - 1 -     - - 1 - \n";
   std::cout << "otherjmr     shapeU    - - - 1     - - - 1 \n";
   
-  std::cout << "pu          shape    1 1 1 1     1 1 1 1 \n";
-  std::cout << "jes         shape    1 1 1 1     1 1 1 1 \n";
-  std::cout << "jer         shape    1 1 1 1     1 1 1 1 \n";
-  std::cout << "met         shape    1 1 1 1     1 1 1 1 \n";
-  std::cout << "lhescalemuf shape    1 1 1 1     1 1 1 1 \n";
-  std::cout << "lhescalemur shape    1 1 1 1     1 1 1 1 \n";
-  //std::cout << "lhepdf      shape    1 1 1 1     1 1 1 1 \n";
+  std::cout << "pu            shape    1 1 1 1     1 1 1 1 \n";
+  std::cout << "jes           shape    1 1 1 1     1 1 1 1 \n";
+  std::cout << "jer           shape    1 1 1 1     1 1 1 1 \n";
+  std::cout << "met           shape    1 1 1 1     1 1 1 1 \n";
+  std::cout << "lhescalemuf   shape    1 1 1 1     1 1 1 1 \n";
+  std::cout << "lhescalemur   shape    1 1 1 1     1 1 1 1 \n";
+  //std::cout << "lhepdf       shape    1 1 1 1     1 1 1 1 \n";
     
   std::cout << "norm_top    rateParam    pass    tp3      1   [0.,10.]\n";
   std::cout << "norm_top    rateParam    fail    tp3      1   [0.,10.]\n";

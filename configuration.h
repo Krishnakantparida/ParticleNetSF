@@ -37,12 +37,14 @@ namespace conf {
   TString path_2017;
   TString path_2018;
   TString path_2022;
+  TString path_2024;
 
   TString jetCone;
 
   void configuration(TString sample) {
 
     TString jet_prefix;
+    TString subjet_prefix;
 
     // =================== area to modify - tune ===================== //
    
@@ -53,11 +55,14 @@ namespace conf {
 	path_2017 = "/eos/cms/store/group/phys_jetmet/lpaizano/Run2/2017/";
 	path_2018 = "/eos/cms/store/group/phys_jetmet/lpaizano/Run2/2018/";
 	path_2022 = "/eos/cms/store/group/phys_jetmet/lpaizano/Run3/2022/";
+	path_2024 = "/eos/cms/store/group/phys_jetmet/lpaizano/Run3/2024/";
 	
 	jetCone    = "ak8";
 	jet_prefix = "fj_1_";
-      
-	brX = jet_prefix+"sdmass"; 
+
+	subjet_prefix = "sj1_";	// adding subjet info for analysis
+
+	brX = jet_prefix+"rawmass"; 
 	brY = jet_prefix+"pt";
 	//category = "top"; //Top-Tagger
 	category = "w"; //W-Tagger
@@ -70,15 +75,15 @@ namespace conf {
 	// for make2DTemplates
 	processes.push_back("ttbar-powheg"); process_names.push_back("tt"); 
 	processes.push_back("singletop");    process_names.push_back("st");
-	processes.push_back("ttv");          process_names.push_back("ttv");
+	//processes.push_back("ttv");          process_names.push_back("ttv");
 	processes.push_back("w");            process_names.push_back("wll");
 	processes.push_back("diboson");      process_names.push_back("vv");
 	//processes.push_back("qcd-mg");       process_names.push_back("qcd");
 	
 	// keep this format - pretify later - need to keep this order
-	processes_in.push_back("tt_p3"); processes_in.push_back("st_p3"); processes_in.push_back("ttv_p3");
-	processes_in.push_back("tt_p2"); processes_in.push_back("st_p2"); processes_in.push_back("ttv_p2"); 
-	processes_in.push_back("tt_p1"); processes_in.push_back("st_p1"); processes_in.push_back("ttv_p1");
+	processes_in.push_back("tt_p3"); processes_in.push_back("st_p3"); //processes_in.push_back("ttv_p3");
+	processes_in.push_back("tt_p2"); processes_in.push_back("st_p2"); //processes_in.push_back("ttv_p2"); 
+	processes_in.push_back("tt_p1"); processes_in.push_back("st_p1"); //processes_in.push_back("ttv_p1");
 	processes_in.push_back("wll");   processes_in.push_back("vv");    //processes_in.push_back("qcd"); 
 	
 	// list of systematic uncertainties
@@ -97,12 +102,15 @@ namespace conf {
       }
     
 
-    //algo      = "particlenet"; //Nominal
-    algo      = "particlenetmd";  //MD
+    algo      = "particlenet"; //Nominal
+    algo      = "pnetbaseline";//baseline
+    //algo      = "particlenetmd";  //MD
     //score_def = jet_prefix+"ParticleNet_TvsQCD"; 
     //score_def = jet_prefix+"ParticleNet_WvsQCD"; //W-Nominal
-    score_def = "(fj_1_ParticleNetMD_Xcc+fj_1_ParticleNetMD_Xqq)/(fj_1_ParticleNetMD_Xcc+fj_1_ParticleNetMD_Xqq+fj_1_ParticleNetMD_QCD)"; //W-MD
-    binsX = 34; minX = 50;  maxX = 220.;
+    score_def = jet_prefix+"tau21";	//W-Baseline
+    //score_def = "(fj_1_ParticleNetMD_Xcc+fj_1_ParticleNetMD_Xqq)/(fj_1_ParticleNetMD_Xcc+fj_1_ParticleNetMD_Xqq+fj_1_ParticleNetMD_QCD)"; //W-MD
+    //binsX = 34; minX = 50;  maxX = 220.;	//ParticleNet softDrop mass bins
+    binsX = 18; minX = 50; maxX = 140.;	//Baseline softDrop mass bins
     //binsY = 40; minY = 200; maxY = 1200.; //Top-Tagger
     binsY = 40; minY = 200; maxY = 800.; //W-Tagger
     
@@ -117,8 +125,16 @@ namespace conf {
     //name.push_back("pt200to300"); ptmin.push_back(200.); ptmax.push_back(300.);
     //name.push_back("pt300to400"); ptmin.push_back(300.); ptmax.push_back(400.);  
     //name.push_back("pt400to800"); ptmin.push_back(400.); ptmax.push_back(800.);
-    name.push_back("pt200to800"); ptmin.push_back(200.); ptmax.push_back(800.);
+    //name.push_back("pt200to800"); ptmin.push_back(200.); ptmax.push_back(800.);
     
+    //W-Baseline
+    name.push_back("pt200to300"); ptmin.push_back(200.); ptmax.push_back(300.);
+    name.push_back("pt300to400"); ptmin.push_back(300.); ptmax.push_back(400.);
+    name.push_back("pt400to600"); ptmin.push_back(400.); ptmax.push_back(600.);
+    name.push_back("pt600to800"); ptmin.push_back(600.); ptmax.push_back(800.);
+    name.push_back("pt200to800"); ptmin.push_back(200.); ptmax.push_back(800.);
+
+
     // =================== end of area to modify - tune ===================== //
 
     qcd.name        = "qcd";
