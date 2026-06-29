@@ -1,0 +1,48 @@
+imax 2  number of channels
+jmax 3  number of processes -1
+kmax *  number of nuisance parameters (sources of systematical uncertainties)
+------------
+shapes  *  pass  particlenet_sf/particlenet_tt1l_w_0.978to1.00_2017_pt200to300_templates_p.root  $PROCESS $PROCESS_$SYSTEMATIC
+shapes  *  fail  particlenet_sf/particlenet_tt1l_w_0.978to1.00_2017_pt200to300_templates_f.root  $PROCESS $PROCESS_$SYSTEMATIC
+------------
+bin             pass fail    
+observation      8176 32411
+------------
+# now we list the expected events for signal and all backgrounds in that bin
+# the second 'process' line must have a positive number for backgrounds, and 0 for signal
+# then we list the independent sources of uncertainties, and give their effect (syst. error)
+# on each process and bin
+bin             pass pass pass pass     fail fail fail fail  
+process         tp3  tp2  tp1  other    tp3  tp2  tp1  other  
+process         4 3 6 -7      4 3 6 -7   
+rate            -1 -1 -1 -1     -1 -1 -1 -1  
+------------
+lumi            lnN      1.025 1.025 1.025 1.025     1.025 1.025 1.025 1.025 
+
+tp3_xsec     lnN      1.05 - - -    1.05 - - - 
+tp2_xsec     lnN      - 1.05 - -    - 1.05 - - 
+tp1_xsec     lnN      - - 1.05 -    - - 1.05 - 
+other_xsec   lnU      - - - 2.00    - - - 2.00 
+
+tp3jms       shapeU    1 - - -     1 - - - 
+tp2jms       shapeU    - 1 - -     - 1 - - 
+tp1jms       shapeU    - - 1 -     - - 1 - 
+otherjms     shapeU    - - - 1     - - - 1 
+tp3jmr       shapeU    1 - - -     1 - - - 
+tp2jmr       shapeU    - 1 - -     - 1 - - 
+tp1jmr       shapeU    - - 1 -     - - 1 - 
+otherjmr     shapeU    - - - 1     - - - 1 
+pu          shape    1 1 1 1     1 1 1 1 
+jes         shape    1 1 1 1     1 1 1 1 
+jer         shape    1 1 1 1     1 1 1 1 
+met         shape    1 1 1 1     1 1 1 1 
+lhescalemuf shape    1 1 1 1     1 1 1 1 
+lhescalemur shape    1 1 1 1     1 1 1 1 
+norm_top    rateParam    pass    tp3      1   [0.,10.]
+norm_top    rateParam    fail    tp3      1   [0.,10.]
+norm_top    rateParam    pass    tp2      1   [0.,10.]
+norm_top    rateParam    fail    tp2      1   [0.,10.]
+norm_top    rateParam    pass    tp1      1   [0.,10.]
+norm_top    rateParam    fail    tp1      1   [0.,10.]
+
+*  autoMCStats  0

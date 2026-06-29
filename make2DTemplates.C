@@ -15,7 +15,7 @@
 
 TH2D *create2Dhisto(TString sample, TTree *tree,TString intLumi,TString cuts,TString branchX,int binsX,float minX,float maxX,TString branchY,int binsY,float minY,float maxY,bool useLog,TString name,bool data);
 
-void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin, TString wpmax, TString score="fj_1_ParticleNetMD_XbbVsQCD", TString cutmin="0==0", TString cutmax="0==0", TString suffix="none");
+void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin, TString wpmax, TString score="fj_1_ParticleNet_WvsQCD", TString cutmin="0==0", TString cutmax="0==0", TString suffix="none");
 
 void makeMCHistosTop(TString name, TString path, std::vector<TString> processes, std::vector<TString> process_names, TString sys, TString sysType, TString wgts, std::vector<TString> cuts, TString brX, int binsX, float minX, float maxX, TString brY, int binsY, float minY, float maxY, TFile *f_);
 
@@ -40,7 +40,7 @@ void make2DTemplates(TString sample, TString era, TString wpmin, TString wpmax)
     }
 }
 
-void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin, TString wpmax, TString score="fj_1_ParticleNetMD_XbbVsQCD", 
+void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin, TString wpmax, TString score="fj_1_ParticleNet_WvsQCD", 
 		      TString cutmin="0==0", TString cutmax="0==0", TString suffix="none") {
 
   setTDRStyle();
@@ -93,6 +93,10 @@ void makeTemplatesTop(TString path2file, TString era, TString cat, TString wpmin
   cuts.push_back(c_incl+" && "+c_p3);
   cuts.push_back(c_incl+" && "+c_p2);
   cuts.push_back(c_incl+" && "+c_p1);
+
+  
+  // Baseline tagger (tau21 cuts)
+  // Required TTree fields: fj_1_tau21
 
   // WP selection
   TString wp_val;
